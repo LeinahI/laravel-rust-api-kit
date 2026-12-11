@@ -33,7 +33,7 @@ A production-ready, API-only Laravel for Rust starter kit following REST API bes
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/laravel-rust-api.git
+git clone https://github.com/LeinahI/laravel-rust-api-kit.git
 cd laravel-rust-api
 
 # Copy environment file
@@ -60,7 +60,7 @@ docker compose exec app cargo test
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 
 # Clone and build
-git clone https://github.com/yourusername/laravel-rust-api.git
+git clone https://github.com/LeinahI/laravel-rust-api-kit.git
 cd laravel-rust-api
 cargo build --release
 
