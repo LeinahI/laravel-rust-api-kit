@@ -645,6 +645,7 @@ This project is open-sourced software licensed under the [MIT License](LICENSE.m
 ## Credits
 
 - [Laravel for Rust](https://laravel.com/rust) - The Rust framework
+- [Laravel API Kit](https://github.com/Grazulex/laravel-api-kit) - Base reference of this api kit
 - [Axum](https://github.com/tokio-rs/axum) - Web framework
 - [SQLx](https://github.com/launchbadge/sqlx) - Type-safe SQL
 - [Tokio](https://tokio.rs/) - Async runtime
