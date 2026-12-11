@@ -1,0 +1,61 @@
+# Local stack: Postgres, a one-off migration run, the API server, and a queue worker (it sends
+# the verification and password-reset emails). Settings come from .env; the values under
+# `environment` override the ones that must point at the containers instead of localhost.
+
+x-app: &app
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: laravel-rust-api
+  env_file: .env
+  environment:
+    DATABASE_URL: postgres://laravel:secret@db:5432/laravel_rust_api
+
+services:
+  db:
+    image: postgres:17
+    container_name: laravel-rust-api-db
+    environment:
+      POSTGRES_USER: laravel
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: laravel_rust_api
+    ports:
+      - "5433:5432" # 5433 on the host so it doesn't clash with a native Postgres on 5432
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U laravel -d laravel_rust_api"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    <<: *app
+    container_name: laravel-rust-api-migrate
+    command: ["migrate", "--force"]
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    <<: *app
+    container_name: laravel-rust-api-app
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  queue:
+    <<: *app
+    container_name: laravel-rust-api-queue
+    command: ["queue:work"]
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  db-data:

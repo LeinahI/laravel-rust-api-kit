@@ -1,0 +1,18 @@
+# Build output and local tooling
+target
+node_modules
+.git
+.github
+.agents
+.claude
+.vscode
+.idea
+
+# Secrets and local config stay out of the image; docker-compose passes .env at run time.
+.env
+.env.*
+.cargo/config.local.toml
+
+# Runtime files written by a local run
+storage/logs/*.log
+storage/framework/sessions
