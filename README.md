@@ -34,7 +34,7 @@ A production-ready, API-only Laravel for Rust starter kit following REST API bes
 ```bash
 # Clone the repository
 git clone https://github.com/LeinahI/laravel-rust-api-kit.git
-cd laravel-rust-api
+cd laravel-rust-api-kit
 
 # Copy environment file
 cp .env.example .env
@@ -61,7 +61,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 
 # Clone and build
 git clone https://github.com/LeinahI/laravel-rust-api-kit.git
-cd laravel-rust-api
+cd laravel-rust-api-kit
 cargo build --release
 
 # Configure
@@ -257,7 +257,7 @@ All API responses follow a consistent format:
 ## Project Structure
 
 ```
-laravel-rust-api/
+laravel-rust-api-kit/
 ├── src/
 │   ├── app.rs                     # Application configuration
 │   ├── config/                    # Configuration structs
@@ -572,10 +572,10 @@ REVERB_APP_SECRET=laravel
 
 ```bash
 # Build production image
-docker build -t laravel-rust-api:latest .
+docker build -t laravel-rust-api-kit:latest .
 
 # Run with production settings
-docker run -e APP_ENV=production -p 8000:8000 laravel-rust-api:latest
+docker run -e APP_ENV=production -p 8000:8000 laravel-rust-api-kit:latest
 ```
 
 ## Extending the Kit
